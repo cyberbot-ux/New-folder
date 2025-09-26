@@ -1,0 +1,58 @@
+TASKWATCHER LITE — READ-ONLY PROCESS VIEWER
+
+Author: Prem Patel
+
+Overview:
+TaskWatcher Lite is a lightweight Python tool to monitor and score system processes in real-time.
+It uses no admin privileges and is designed for non-technical users.
+The scoring system was assisted and refined using AI logic to help explain risks clearly.
+
+Features:
+- Displays PID, Name, CPU %, Memory %, Status, User, and Executable Path
+- Risk Score (Low / Medium / High)
+- Search filter for process list
+- CSV Export
+- Read-only interface (no kill/process control)
+- AI-assisted scoring logic and UI flow
+
+Files:
+- collector.py — Gathers process info and sends via socket
+- display.py — GUI client that shows live data
+- run_all.py — One-click launcher that starts both
+
+How to Run:
+1. Install dependencies:
+   pip install psutil
+
+2. To start both modules:
+   python run_all.py
+
+   OR manually:
+   Terminal 1: python collector.py
+   Terminal 2: python display.py
+
+Risk Score Logic:
+- Score 0–14: Low Risk
+- Score 15–39: Medium Risk
+- Score 40+: High Risk
+
+Risk increases if:
+- Running from TEMP folder
+- Long or random process name
+- High CPU or memory usage
+- Active network connections
+- Recently modified executable
+
+Future Scaling Ideas:
+- Alert system for high-risk processes
+- Graphs for CPU, memory, and network
+- Logging of process history
+- Remote monitoring support
+- PDF export
+- VirusTotal hash scanning
+- AI-based trainable scoring
+- Windows EXE packaging
+
+License:
+Free to use for personal or educational purposes.
+Commercial use allowed with credit to Prem Patel.
